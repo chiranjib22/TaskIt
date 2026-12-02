@@ -8,8 +8,6 @@ namespace TaskIt.Console.Models
     public class Task
     {
         public Guid Id { get;} = Guid.NewGuid();
-
-        private string _title;
         public string Title { get; private set; }
         public DateTime CreatedAt { get; } = DateTime.Now;
         private DateTime? _dueDate;
