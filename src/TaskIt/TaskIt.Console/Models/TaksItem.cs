@@ -10,9 +10,6 @@ namespace TaskIt.Console.Models
     {
         // Data
         public Guid Id { get;} = Guid.NewGuid();
-<<<<<<< HEAD
-        public string Title { get; private set; }
-=======
         private string _title;
         public string Title
         {
@@ -29,7 +26,6 @@ namespace TaskIt.Console.Models
                 else _title = value;
             }
         }
->>>>>>> 3b82eb33658e6f5f1f3fe894b3cdcd1c34522778
         public DateTime CreatedAt { get; } = DateTime.Now;
         private DateTime? _dueDate;
         public DateTime? DueDate
