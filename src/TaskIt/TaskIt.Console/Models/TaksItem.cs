@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using System;
 using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
@@ -6,27 +7,25 @@ using TaskIt.Console.Enums;
 
 namespace TaskIt.Console.Models
 {
-    public class Task
+    public class TaskItem
     {
         // Data
-        public Guid Id { get;} = Guid.NewGuid();
-        private string _title;
-        public string Title
-        {
+        public Guid Id { get; private set; } = Guid.NewGuid();
+        private string? _title;
+        public string Title {
             get
             {
-                return _title;
+                return _title ?? string.Empty;
             }
-            set
+            private set 
             {
-                if (value is null || string.IsNullOrWhiteSpace(value))
-                {
-                    throw new ArgumentException("Title can not be empty or null");
-                }
-                else _title = value;
+                if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Title cannot be empty");
+                _title = value;
             }
         }
-        public DateTime CreatedAt { get; } = DateTime.Now;
+        public DateTime CreatedAt { get; private set; } = DateTime.Now;
+        public string? Description { get; set; }
+        public DateTime? UpdateAt { get; set; }
         private DateTime? _dueDate;
         public DateTime? DueDate
         {
@@ -39,11 +38,16 @@ namespace TaskIt.Console.Models
                     throw new ArgumentException("Due date must be greater than creation Date");
             }
         }
-        public DateTime? UpdateAt { get; private set; }
-        public Priority priority{ get; private set; }
+        public Priority priority { get; private set; } = Priority.NotApplicable;
         public Status status { get; set; } = Status.Pending;
-        public bool IsActive { get; set; } = true;
 
+        public TaskItem(string title , DateTime? duedate, string? description = null,  Priority priority = Priority.NotApplicable)
+        {
+            Title = title;
+            DueDate = duedate;
+            Description = description;
+            this.priority = priority;
+        }
 
         // Behaviour
         public void Complete()
@@ -55,10 +59,15 @@ namespace TaskIt.Console.Models
         {
             this.priority = priority;
         }
-        public void Delete()
+        public void ChangeStatus(Status status)
         {
-            if (status == Status.Pending || status == Status.Cancelled) IsActive = false;
-            else throw new InvalidOperationException($"{status.ToString()} task can not be deleted.");
+            if (this.status == Status.Cancelled) throw new InvalidOperationException("A cancelled task cannot be changed");
+            this.status = status;
+        }
+        public void ChangeTitle(string title)
+        {
+            if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("Title cannot be empty");
+            Title = title;
         }
     }
 }
