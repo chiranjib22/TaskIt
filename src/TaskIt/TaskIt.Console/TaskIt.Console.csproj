@@ -8,15 +8,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Interfaces\**" />
     <Compile Remove="Menus\**" />
+    <Compile Remove="Utilities\**" />
+    <EmbeddedResource Remove="Interfaces\**" />
     <EmbeddedResource Remove="Menus\**" />
+    <EmbeddedResource Remove="Utilities\**" />
+    <None Remove="Interfaces\**" />
     <None Remove="Menus\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Interfaces\" />
-    <Folder Include="Services\" />
-    <Folder Include="Utilities\" />
+    <None Remove="Utilities\**" />
   </ItemGroup>
 
 </Project>
