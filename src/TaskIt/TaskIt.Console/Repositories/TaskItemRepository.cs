@@ -19,8 +19,7 @@ namespace TaskIt.Console.Repositories
 
         public void Add(TaskItem task)
         {
-            TaskItem newTask = new TaskItem(task.Title, task.DueDate, task.Description, task.priority);
-            _tasks.Add(newTask);
+            _tasks.Add(task);
         }
 
         public void Delete(Guid taskId)
