@@ -1,16 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using TaskIt.Console.Enums;
 using TaskIt.Console.Models;
+using TaskIt.Console.Repositories.Interfaces;
 using TaskIt.Console.Services.Interfaces;
 
 namespace TaskIt.Console.Services
 {
-    public class TaskItemService : ITaskItemService
+    public class TaskItemService(ITaskItemRepository taskItemRepository) : ITaskItemService
     {
-        public void AddTask(TaskItem task)
+        private readonly ITaskItemRepository _taskItemRepository = taskItemRepository;
+        public void AddTask(string title, DateTime DueDate, string Description, Priority priority)
         {
-            throw new NotImplementedException();
+            _taskItemRepository.Add(title, DueDate, Description, priority);
         }
 
         public void DeleteTask(Guid taskId)

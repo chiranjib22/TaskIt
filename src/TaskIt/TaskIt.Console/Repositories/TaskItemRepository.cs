@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using TaskIt.Console.Enums;
 using TaskIt.Console.Models;
 using TaskIt.Console.Repositories.Interfaces;
 
@@ -17,9 +19,10 @@ namespace TaskIt.Console.Repositories
             }
         }
 
-        public void Add(TaskItem task)
+        public void Add(string title, DateTime dueDate, string description, Priority priority)
         {
-            _tasks.Add(task);
+            TaskItem newTask = new TaskItem(title, dueDate, description, priority);
+            _tasks.Add(newTask);
         }
 
         public void Delete(Guid taskId)
@@ -33,7 +36,8 @@ namespace TaskIt.Console.Repositories
 
         public List<TaskItem> GetAll()
         {
-            return _tasks;
+            IReadOnlyList<TaskItem> readOnlyTasks = _tasks.AsReadOnly();
+            return new List<TaskItem>(readOnlyTasks);
         }
 
         public TaskItem? GetById(Guid taskId)
@@ -50,8 +54,8 @@ namespace TaskIt.Console.Repositories
                 existingTask.Description = task.Description;
                 existingTask.DueDate = task.DueDate;
                 existingTask.UpdateAt = DateTime.Now;   
-                existingTask.ChangePriority(task.priority);
-                existingTask.ChangeStatus(task.status);
+                existingTask.ChangePriority(task.Priority);
+                existingTask.ChangeStatus(task.Status);
             }
         }
     }
