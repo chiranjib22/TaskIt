@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using TaskIt.Console.Enums;
-using TaskIt.Console.Models;
+using TaskIt.Console.Models.Abstract;
 
 namespace TaskIt.Console.Repositories.Interfaces
 {

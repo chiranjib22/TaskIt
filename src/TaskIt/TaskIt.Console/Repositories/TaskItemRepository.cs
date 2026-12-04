@@ -4,6 +4,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using TaskIt.Console.Enums;
 using TaskIt.Console.Models;
+using TaskIt.Console.Models.Abstract;
 using TaskIt.Console.Repositories.Interfaces;
 
 namespace TaskIt.Console.Repositories
@@ -21,7 +22,7 @@ namespace TaskIt.Console.Repositories
 
         public void Create(string title, DateTime? dueDate, string? description, Priority priority)
         {
-            TaskItem newTask = new TaskItem(title, dueDate, description, priority);
+            TaskItem newTask = new RegularTaskItem(title, dueDate, description, priority);
             _tasks.Add(newTask);
         }
 

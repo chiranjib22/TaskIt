@@ -1,8 +1,8 @@
 ﻿using TaskIt.Console.Enums;
 
-namespace TaskIt.Console.Models
+namespace TaskIt.Console.Models.Abstract
 {
-    public class TaskItem
+    public abstract class TaskItem
     {
         // Data
         public Guid Id { get; private set; } = Guid.NewGuid();
@@ -63,6 +63,28 @@ namespace TaskIt.Console.Models
         {
             if (string.IsNullOrWhiteSpace(title)) throw new ArgumentException("Title cannot be empty");
             Title = title;
+        }
+
+        public virtual void GetTaskSummary()
+        {
+            System.Console.WriteLine($"Task: {Title}");
+            System.Console.WriteLine($"Description: {Description}");
+            System.Console.WriteLine($"Due Date: {DueDate}");
+            System.Console.WriteLine($"Priority: {Priority}");
+            System.Console.WriteLine($"Status: {Status}");
+        }
+
+        // operator overloads
+        public static bool operator == (TaskItem task1, TaskItem task2)
+        {
+            if(ReferenceEquals(task1, null) && ReferenceEquals(task2, null)) return true;
+            if (ReferenceEquals(task1, null) || ReferenceEquals(task2, null)) return false;
+            return task1.Id == task2.Id;
+        }
+
+        public static bool operator !=(TaskItem task1, TaskItem task2)
+        {
+            return !(task1 == task2);
         }
     }
 }
