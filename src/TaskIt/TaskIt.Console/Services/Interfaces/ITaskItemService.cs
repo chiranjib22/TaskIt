@@ -8,7 +8,10 @@ namespace TaskIt.Console.Services.Interfaces
 {
     public interface ITaskItemService
     {
-        void AddTask(string title, DateTime DueDate, string Description, Priority priority);
+        void CreateTask(string title);
+        void CreateTask(string title, DateTime DueDate);    
+        void CreateTask(string title, DateTime DueDate, string Description);
+        void CreateTask(string title, DateTime DueDate, string Description, Priority priority);
         void UpdateTask(TaskItem task);
         void DeleteTask(Guid taskId);
         TaskItem? GetTaskById(Guid taskId);

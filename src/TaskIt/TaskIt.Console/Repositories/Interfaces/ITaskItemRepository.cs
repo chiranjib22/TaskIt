@@ -8,7 +8,7 @@ namespace TaskIt.Console.Repositories.Interfaces
 {
     public interface ITaskItemRepository
     {
-        void Add(string title, DateTime dueDate, string description, Priority priority);
+        void Create(string title, DateTime? dueDate, string? description, Priority priority);
         void Update(TaskItem task);
         void Delete(Guid taskId);
         TaskItem? GetById(Guid taskId);

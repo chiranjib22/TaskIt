@@ -19,7 +19,7 @@ namespace TaskIt.Console.Repositories
             }
         }
 
-        public void Add(string title, DateTime dueDate, string description, Priority priority)
+        public void Create(string title, DateTime? dueDate, string? description, Priority priority)
         {
             TaskItem newTask = new TaskItem(title, dueDate, description, priority);
             _tasks.Add(newTask);

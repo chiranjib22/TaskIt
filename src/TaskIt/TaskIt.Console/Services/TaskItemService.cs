@@ -11,9 +11,25 @@ namespace TaskIt.Console.Services
     public class TaskItemService(ITaskItemRepository taskItemRepository) : ITaskItemService
     {
         private readonly ITaskItemRepository _taskItemRepository = taskItemRepository;
-        public void AddTask(string title, DateTime DueDate, string Description, Priority priority)
+
+        public void CreateTask(string title)
         {
-            _taskItemRepository.Add(title, DueDate, Description, priority);
+            _taskItemRepository.Create(title, null, null, Priority.NotApplicable);
+        }
+
+        public void CreateTask(string title, DateTime DueDate)
+        {
+            _taskItemRepository.Create(title, DueDate, null, Priority.NotApplicable);
+        }
+
+        public void CreateTask(string title, DateTime DueDate, string Description)
+        {
+            _taskItemRepository.Create(title, DueDate, Description, Priority.NotApplicable);
+        }   
+
+        public void CreateTask(string title, DateTime DueDate, string Description, Priority priority)
+        {
+            _taskItemRepository.Create(title, DueDate, Description, priority);
         }
 
         public void DeleteTask(Guid taskId)
